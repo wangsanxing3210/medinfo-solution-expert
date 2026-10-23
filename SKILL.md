@@ -1,6 +1,10 @@
 ---
 name: medinfo-solution-expert
-version: 1.9.2
+version: 1.9.3
+display_name: 医疗信息化解决方案专家
+display_name_en: Medical Informatics Solution Expert
+description_zh: 编撰、审核、优化医疗信息化解决方案，覆盖智慧医院、医共体、电子病历评级与中医 AI 场景。
+description_en: Author, review and optimize Chinese medical informatics solutions for smart hospital, county medical community and TCM AI.
 description: 医疗信息化解决方案编撰、审核、优化、招投标应答与选型对比专家级 Agent Skill（兼容 OpenClaw / WorkBuddy 等框架）。覆盖智慧医院、互联互通测评、医共体、电子病历/智慧医疗评级、中心药房、云审方、智慧中药房、SPD 医疗耗材供应链、全民健康信息平台、城市级智慧医疗、公共卫生/妇幼健康、互联网医院云平台与监管、医疗健康大数据、卫生政务云、基层云化产品、智能医疗终端/物联网、连锁民营医院、基层医疗机构、中医医院/中医馆与中医 AI、数据安全与个人信息保护，及 HIS/EMR/LIS/PACS/HRP/NIS/集成平台/CDR 等场景。内置标准规范库、核心系统知识库、19 大场景库、AI 医疗应用库、DRG/DIP 3.0 库、信创国产化库、投资估算参考库、招投标与选型库、数据安全与数据要素库、中医 AI 与中医智能设备库、政策时效性核验台账、方案审核清单与自检预评分能力，并提供快速开始、快速命令地图、能力边界与异常处理（ERR-01~ERR-11 错误代码表）、交付前自检 7 项（结构/版本/AI/边界/脱敏/数据安全/待填项）、模板变量取值规则（编制单位等三变量禁止推断、缺失即保留占位符并主动索取）、待填写与待核实区域标红（`{{...}}` 与 `【待核实：…】` 在 docx 中渲染为红色）、62 条常见问题 FAQ、公文格式 .docx 输出能力（含待填/待核实标红与残缺标记告警）、解决方案 PPT 编撰排版能力（含演讲备注）、交付后自愿赞赏提示、复杂场景拆解等使用指引，输出符合国内医疗信息化标准的结构化 Markdown 方案文档，可按需转换为公文格式 .docx 或演示 PPT（含演讲备注）。
 agent_created: true
 ---

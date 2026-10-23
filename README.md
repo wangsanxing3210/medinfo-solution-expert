@@ -159,7 +159,7 @@ git clone https://github.com/wangsanxing3210/medinfo-solution-expert ~/.workbudd
 
 ## 📌 版本
 
-v1.9.2
+v1.9.3
 
 **变更历史**：见 [CHANGELOG.md](CHANGELOG.md)，了解每版新增能力、修复点与 SkillHub 升级指引。
 

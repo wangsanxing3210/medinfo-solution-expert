@@ -1,3 +1,12 @@
+## v1.9.3 — 2026-10-23
+
+**新增 SKILL.md 展示元数据，支持 WorkBuddy 开放平台技能上架**
+
+- **新增四个 frontmatter 字段**：`display_name` / `display_name_en` / `description_zh` / `description_en`。平台在技能上架时要求以这四个字段提供中英文展示名与展示描述，缺失会导致解析失败（提示"缺少 Skill 中文展示名（display_name）"等四条）。
+- **字段口径**：展示名与展示描述面向**市场列表展示**，与原有的 `description`（长描述，面向检索与识别）用途不同，两者并存。`description_zh` 控制在 50 字内，`description_en` 控制在 130 字符内。
+- **兼容性**：仅新增字段，未改动 `description`、正文结构与任何参考库，现有加载与分发行为不变；SkillHub 包结构与条目数不变。
+- 同步更新 README 版本号至 v1.9.3。
+
 ## v1.9.2 — 2026-10-13
 
 **修复 SkillHub 分发：赞赏码改为纯文本矢量载体**
