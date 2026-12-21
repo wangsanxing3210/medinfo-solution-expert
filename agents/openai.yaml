@@ -1,0 +1,4 @@
+interface:
+  display_name: "医疗信息化解决方案专家"
+  short_description: "医疗信息化需求调研、架构规划、方案评审、投标与实施验收"
+  default_prompt: "使用医疗信息化解决方案专家技能，按我的项目资料设计或审核方案，明确事实、假设和待核验项。"

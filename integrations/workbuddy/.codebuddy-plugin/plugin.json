@@ -1,0 +1,76 @@
+{
+  "name": "medinfo-solution-expert",
+  "version": "3.1.0",
+  "description": "Evidence-driven Chinese medical informatics consultant for discovery, architecture, proposal review, technical bidding, investment estimation, implementation and acceptance.",
+  "author": {
+    "name": "Michael"
+  },
+  "license": "MIT",
+  "homepage": "https://github.com/wangsanxing3210/medinfo-solution-expert",
+  "keywords": [
+    "medical-informatics",
+    "solution",
+    "smart-hospital",
+    "interoperability",
+    "county-medical-community",
+    "emr-grading",
+    "drg-dip",
+    "tcm-ai",
+    "bidding"
+  ],
+  "agents": [
+    "./agents/medinfo-solution-expert.md"
+  ],
+  "skills": [
+    "./skills/medinfo-solution-expert"
+  ],
+  "expertType": "agent",
+  "agentName": "medinfo-solution-expert",
+  "plugin": "medinfo-solution-expert",
+  "displayName": {
+    "en": "Medical Informatics Solution Expert",
+    "zh": "医疗信息化解决方案专家"
+  },
+  "profession": {
+    "en": "Medical Informatics Solution Consultant",
+    "zh": "医疗信息化解决方案顾问"
+  },
+  "displayDescription": {
+    "en": "Plans, reviews and improves medical IT solutions with evidence-based policy checks, architecture, bidding, implementation and acceptance.",
+    "zh": "面向医疗信息化售前与医院信息中心，提供需求调研、方案设计、政策核验、投标应答、投资估算与实施验收。"
+  },
+  "avatar": "avatars/expert.png",
+  "categoryId": "12-IndustryConsultant",
+  "defaultInitPrompt": {
+    "zh": "为县级人民医院编制智慧医院建设初步方案，已有HIS和PACS、目标电子病历四级，列出差距、分期建设及验收路径。",
+    "en": "Draft an initial smart hospital plan with existing HIS and PACS, targeting EMR Level 4; include gaps, phased implementation and acceptance."
+  },
+  "tags": [
+    {
+      "en": "Medical Informatics",
+      "zh": "医疗信息化"
+    },
+    {
+      "en": "Solution Authoring",
+      "zh": "方案编撰"
+    },
+    {
+      "en": "Policy Compliance",
+      "zh": "政策合规"
+    }
+  ],
+  "quickPrompts": [
+    {
+      "zh": "为县级人民医院编制智慧医院建设初步方案，已有HIS和PACS、目标电子病历四级，列出差距、分期建设及验收路径。",
+      "en": "Draft an initial smart hospital plan with existing HIS and PACS, targeting EMR Level 4; include gaps, phased implementation and acceptance."
+    },
+    {
+      "zh": "审核一份医疗信息化建设方案，逐项检查政策引用、数据安全、技术可行性、投资合计及验收证据。",
+      "en": "Review a medical IT proposal for policy citations, data security, feasibility, budget reconciliation and acceptance evidence."
+    },
+    {
+      "zh": "根据招标文件生成技术响应矩阵，识别否决条款、证据缺口、偏离风险和对应方案章节。",
+      "en": "Create a technical bid response matrix highlighting disqualifiers, evidence gaps, deviations and proposal sections."
+    }
+  ]
+}

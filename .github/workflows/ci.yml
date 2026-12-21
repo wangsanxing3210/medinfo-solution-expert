@@ -1,0 +1,25 @@
+name: Validate and build
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Validate source
+        run: python scripts/validate_source.py
+      - name: Run unit tests
+        run: python -m unittest discover -s tests -p 'test_*.py'
+      - name: Build WorkBuddy expert
+        run: python scripts/build_workbuddy.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: workbuddy-expert
+          path: dist/*
