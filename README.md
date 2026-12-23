@@ -1,10 +1,10 @@
 # 医疗信息化解决方案专家 · medinfo-solution-expert
 
-[![Version](https://img.shields.io/badge/version-3.1.0-blue)](VERSION)
+[![Version](https://img.shields.io/badge/version-3.2.0-blue)](VERSION)
 [![License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 [![Source](https://img.shields.io/badge/source-GitHub-black)](https://github.com/wangsanxing3210/medinfo-solution-expert)
 
-面向中国医疗信息化售前、医院信息中心、卫健主管部门和咨询团队的 Agent Skill，提供需求调研、解决方案设计、方案评审与优化、技术投标、投资估算、实施与验收等能力。V3.1.0 在 V3.0.0 的业务能力基础上统一 GitHub 源码布局和 WorkBuddy 发布流程。
+面向中国医疗信息化售前、医院信息中心、卫健主管部门和咨询团队的 Agent Skill，提供需求调研、解决方案设计、方案评审与优化、技术投标、投资估算、实施与验收等能力。V3.2.0 基于 V3.1.0 增加预算编制、属地计价、模拟财评与全过程投资审计；保留通用源码和 WorkBuddy 双端构建。
 
 **项目维护者：** Michael（GitHub：[@wangsanxing3210](https://github.com/wangsanxing3210)）  
 **原始项目：** [wangsanxing3210/medinfo-solution-expert](https://github.com/wangsanxing3210/medinfo-solution-expert)  
@@ -21,6 +21,7 @@
 | 审核与优化 | 证据定位、风险分级、改稿、预评分和遗留事项 |
 | 技术投标与选型 | 需求响应矩阵、证据缺口、偏离风险、比较与取舍 |
 | 投资估算与实施 | 数量和单价、TCO、分期路径、工作包与验收矩阵 |
+| 预算编制与财评审计 | 省、市、县现行依据核验、分项量价费测算、财评答辩、审减桥接、合同与审计证据追溯、G8门禁 |
 | 政策与合规 | 官方原文核验、适用范围、数据安全与医疗 AI 风险 |
 | 汇报与交付 | Markdown、Word 或 PPT（后两者依赖宿主真实生成能力） |
 
@@ -41,6 +42,7 @@ git clone https://github.com/wangsanxing3210/medinfo-solution-expert.git
 - 为某县人民医院编制智慧医院初步方案：已有 HIS、PACS，电子病历目标四级；给出建设差距、分期和验收路径。
 - 审核已有方案，定位未核验政策、数据安全风险、接口边界及预算合计问题。
 - 根据招标文件形成技术应答矩阵，标记关键证据缺口和偏离风险。
+- 为某省某市某县财政资金医共体项目编制预算：核验属地标准、量价依据、模拟财评和审计证据计划。
 - 为紧密型县域医共体设计共享平台及成员机构系统改造边界。
 
 ### 方式 B：构建 WorkBuddy 专家包
@@ -51,7 +53,7 @@ git clone https://github.com/wangsanxing3210/medinfo-solution-expert.git
 python scripts/build_workbuddy.py
 ```
 
-生成 `dist/medinfo-solution-expert-v3.1.0-workbuddy-expert.zip`。该 ZIP 使用独立专家结构（`.codebuddy-plugin/`、`agents/`、`avatars/`、`skills/`），并按 WorkBuddy 配置补充中英文展示字段。请按 [WorkBuddy 开放平台文档](https://open.workbuddy.cn/docs/expert) 的当前要求导入或提交。原作者邮箱未提供，若平台要求请由维护者补充，不得编造。**未在真实客户端导入测试，未取得市场审核通过证明。**
+生成 `dist/medinfo-solution-expert-v3.2.0-workbuddy-expert.zip`。该 ZIP 使用独立专家结构（`.codebuddy-plugin/`、`agents/`、`avatars/`、`skills/`），并按 WorkBuddy 配置补充中英文展示字段。请按 [WorkBuddy 开放平台文档](https://open.workbuddy.cn/docs/expert) 的当前要求导入或提交。原作者邮箱未提供，若平台要求请由维护者补充，不得编造。**未在真实客户端导入测试，未取得市场审核通过证明。**
 
 ## 仓库结构
 
@@ -84,7 +86,7 @@ python scripts/score_audit.py assets/audit-input-example.json
 python scripts/build_workbuddy.py
 ```
 
-自动校验仅检查文件结构、版本、资源引用、已知错配编号回归与评分逻辑，不证明政策合规、模型实际效果或市场准入。15 个业务场景的人工回归检查见 [tests/scenario-regression.md](tests/scenario-regression.md)。发布操作及 Git 命令见 [docs/RELEASING.md](docs/RELEASING.md)。
+自动校验仅检查文件结构、版本、资源引用、已知错配编号回归与评分逻辑，不证明政策合规、模型实际效果或市场准入。25 个业务场景的人工回归检查见 [tests/scenario-regression.md](tests/scenario-regression.md)。发布操作及 Git 命令见 [docs/RELEASING.md](docs/RELEASING.md)。
 
 ## 使用边界
 

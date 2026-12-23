@@ -1,7 +1,7 @@
 {
   "name": "medinfo-solution-expert",
-  "version": "3.1.0",
-  "description": "Evidence-driven Chinese medical informatics consultant for discovery, architecture, proposal review, technical bidding, investment estimation, implementation and acceptance.",
+  "version": "3.2.0",
+  "description": "Evidence-driven Chinese medical informatics consultant for planning, architecture, bidding, budget compilation, local pricing, fiscal review, investment audit and acceptance.",
   "author": {
     "name": "Michael"
   },
@@ -16,7 +16,10 @@
     "emr-grading",
     "drg-dip",
     "tcm-ai",
-    "bidding"
+    "bidding",
+    "budget-compilation",
+    "fiscal-review",
+    "investment-audit"
   ],
   "agents": [
     "./agents/medinfo-solution-expert.md"
@@ -36,8 +39,8 @@
     "zh": "医疗信息化解决方案顾问"
   },
   "displayDescription": {
-    "en": "Plans, reviews and improves medical IT solutions with evidence-based policy checks, architecture, bidding, implementation and acceptance.",
-    "zh": "面向医疗信息化售前与医院信息中心，提供需求调研、方案设计、政策核验、投标应答、投资估算与实施验收。"
+    "zh": "面向医疗信息化售前及医院，提供需求调研、方案设计、政策核验、预算编制、财评审计、投标与验收。",
+    "en": "Medical IT planning, policy verification, budget compilation, local pricing, fiscal review, investment audit, bidding and acceptance."
   },
   "avatar": "avatars/expert.png",
   "categoryId": "12-IndustryConsultant",
@@ -65,8 +68,8 @@
       "en": "Draft an initial smart hospital plan with existing HIS and PACS, targeting EMR Level 4; include gaps, phased implementation and acceptance."
     },
     {
-      "zh": "审核一份医疗信息化建设方案，逐项检查政策引用、数据安全、技术可行性、投资合计及验收证据。",
-      "en": "Review a medical IT proposal for policy citations, data security, feasibility, budget reconciliation and acceptance evidence."
+      "zh": "为财政资金支持的县域医共体项目编制预算，核验省市县现行计价依据，开展模拟财评并列出审计证据计划。",
+      "en": "Prepare a budget for a publicly funded county medical community; verify applicable provincial and local pricing rules, simulate fiscal review and plan audit evidence."
     },
     {
       "zh": "根据招标文件生成技术响应矩阵，识别否决条款、证据缺口、偏离风险和对应方案章节。",
