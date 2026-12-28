@@ -34,7 +34,7 @@ class ReleaseTests(unittest.TestCase):
                     for file in (ROOT/dirname).rglob('*'):
                         if file.is_file():
                             self.assertEqual(z.read(prefix+file.relative_to(ROOT).as_posix()),file.read_bytes())
-                for name in ('scripts/check_budget.py','scripts/check_trace.py','tests/test_project_checks.py'):
+                for name in ('scripts/check_budget.py','scripts/check_trace.py','tests/test_project_checks.py','scripts/check_evidence.py','scripts/check_bid.py','tests/test_evidence_bid.py'):
                     self.assertEqual(z.read(prefix+name),(ROOT/name).read_bytes())
                 self.assertNotIn(prefix+'scripts/build_workbuddy.py',z.namelist())
                 self.assertNotIn('.github/workflows/ci.yml',z.namelist())

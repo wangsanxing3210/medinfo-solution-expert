@@ -34,7 +34,7 @@ def main():
         for key,value in expected.items():
             found=re.search(r'^'+key+r':\s*(.+)$',front,re.M)
             check(bool(found) and json.loads(found.group(1))==value,'Skill metadata mismatch: '+key)
-        for path in re.findall(r'`((?:references|assets|scripts)/[^`\s]+\.(?:md|py|json))`',text): check((s/path).is_file(),'Missing referenced resource '+path)
+        for path in re.findall(r'`((?:references|assets|scripts)/[^`\s]+\.(?:md|py|json|xlsx))`',text): check((s/path).is_file(),'Missing referenced resource '+path)
         av=rel(m['avatar']); data=av.read_bytes(); check(data[:8]==b'\x89PNG\r\n\x1a\n','Avatar not PNG'); check(struct.unpack('>II',data[16:24])==(512,512),'Avatar not 512x512'); check(len(data)<=500000,'Avatar exceeds 500KB')
         check((root/'README.md').is_file(),'Root README missing')
         check(len(list(s.rglob('SKILL.md')))==1,'Unexpected nested skill')

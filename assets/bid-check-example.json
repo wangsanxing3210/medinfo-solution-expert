@@ -1,0 +1,37 @@
+{
+  "version": "synthetic-v1",
+  "scope": "合成文件1页，非真实招标",
+  "coverage_complete": true,
+  "declared_score_max": "10",
+  "rows": [
+    {
+      "id": "BID-01",
+      "category": "qualification",
+      "mandatory": true,
+      "state": "PASS",
+      "locator": "合成第1页",
+      "original": "虚构资格条款",
+      "evidence": "合成证据，仅用于测试"
+    },
+    {
+      "id": "BID-02",
+      "category": "score",
+      "mandatory": false,
+      "state": "PASS",
+      "locator": "合成第1页",
+      "original": "虚构评分条款",
+      "max_score": "10",
+      "evidence": "合成证据，仅用于测试"
+    },
+    {
+      "id": "BID-02.1",
+      "parent": "BID-02",
+      "category": "technical",
+      "mandatory": false,
+      "state": "PASS",
+      "locator": "合成第1页",
+      "original": "虚构技术子条款",
+      "evidence": "合成证据，仅用于测试"
+    }
+  ]
+}

@@ -1,4 +1,4 @@
-# 离线校验工具说明（V3.3.0）
+# 离线校验工具说明（V3.4.0）
 
 Python 3.10+，仅标准库，无网络，无依赖安装；仅使用经授权、脱敏的项目输入。工具不读取原始 Word/PDF/Excel、不联网、不自动验证政策或价格；先由专家按实读来源整理结构化输入，保留原始材料、版本及证据定位。样例为合成数据，不能作为市场报价。输出文件必须为新路径，不能覆盖原始输入。使用宿主工具时实际运行并核对输出，不能把下面命令当成已经执行。
 
@@ -20,3 +20,10 @@ python -m unittest discover -s tests -p 'test_*.py'
 顶层 version/scope/stage/investment_applicable；stage 取 design/budget/contract/acceptance（其他阶段使用对应底稿人工检查）。items 每项 id 以 kind 加连字符开头，kind 取 REQ/DES/WBS/BUD/ACC/CON/EVD/POL/PRICE/PKG/CHG/RISK/ADR；state 为 active/excluded，excluded 必填 reason；owner/source 为责任及原始证据定位。REQ required 布尔值，投资适用时另填 budget_required（false 给 budget_exclusion_reason）；合同或验收阶段另填 contract_required（false 给 contract_exclusion_reason）；EVD evidence_state=planned/actual。links 为两元素ID数组，每条无向直接关系只录一次。
 - 设计起检查活跃REQ与DES/WBS/ACC，反向检查设计、实施及验收的需求来源；预算阶段检查适用BUD及PRICE或POL；合同阶段检查适用CON/ACC/BUD；验收阶段ACC需关联实际EVD而非计划。共享预算行可关联多个REQ。若需检查单个阶段/采购包，明确scope及实际覆盖，不得将局部结果视为全项目通过。
 - 输出问题：重复引用、悬空引用、排除项引用、关键需求被排除、无成本/无合同理由缺失、阶段关系缺失、证据计划冒充实际等。脚本不能判定关联语义是否正确、真实证据是否充分、需求是否完整，不能代替专业评审和G10。
+
+## 证据及招标矩阵检查（V3.4.0）
+```bash
+python scripts/check_evidence.py assets/evidence-check-example.json
+python scripts/check_bid.py assets/bid-check-example.json
+```
+按样例录入已实际查得的证据和已提取的条款，分别参阅 evidence-bank.md 与 bid-document-review.md。两个工具同样使用 0/1/2 退出码，输出JSON至标准输出，可重定向至新路径。不自动搜索法规、识别原始文档、判定价格可比性或预测中标。对未知与待确认状态，须人工完成后才进入正式交付。

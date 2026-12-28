@@ -22,7 +22,9 @@ def validate(root=ROOT):
                      'agents/openai.yaml', 'docs/RELEASING.md', '.github/workflows/ci.yml',
                      'scripts/score_audit.py', 'scripts/build_workbuddy.py', 'scripts/validate_bundle.py',
                      'tests/test_score.py', 'tests/scenario-regression.md', 'tests/test_project_checks.py',
-                     'scripts/check_budget.py', 'scripts/check_trace.py', 'assets/budget-check-example.json', 'assets/trace-check-example.json'):
+                     'scripts/check_budget.py', 'scripts/check_trace.py', 'assets/budget-check-example.json', 'assets/trace-check-example.json',
+                     'assets/medinfo-budget-workbook-v3.4.0.xlsx', 'scripts/check_evidence.py', 'scripts/check_bid.py',
+                     'tests/test_evidence_bid.py', 'assets/evidence-check-example.json', 'assets/bid-check-example.json'):
             check((root/name).is_file(), 'Missing source file: '+name)
         skill = (root/'SKILL.md').read_text(encoding='utf-8')
         match = re.match(r'\A---\n(.*?)\n---\n', skill, re.S)
@@ -32,7 +34,7 @@ def validate(root=ROOT):
             check(set(meta)=={'name','description'}, 'Unexpected canonical frontmatter fields')
             check(meta.get('name','').strip()==NAME, 'Skill name mismatch')
             check(0<len(meta.get('description','').strip())<=1024, 'Invalid description length')
-        for ref in re.findall(r'`((?:references|assets|scripts)/[^`\s]+\.(?:md|py|json))`', skill):
+        for ref in re.findall(r'`((?:references|assets|scripts)/[^`\s]+\.(?:md|py|json|xlsx))`', skill):
             check((root/ref).is_file(), 'Missing resource: '+ref)
         check(version in skill, 'SKILL heading version mismatch')
         check(f'version-{version}-' in (root/'README.md').read_text(encoding='utf-8'), 'README version badge mismatch')

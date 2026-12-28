@@ -34,10 +34,10 @@ def build(output_dir, root=ROOT):
         skill.mkdir(parents=True)
         for name in ('SKILL.md','LICENSE','CHANGELOG.md','PROVENANCE.md'):
             shutil.copy2(root/name,skill/name)
-        (skill/'README.md').write_text(f'# {NAME} v{version}\n\n本目录为 WorkBuddy 自动构建的技能。原始源码：https://github.com/wangsanxing3210/medinfo-solution-expert 。作者 Michael；MIT 许可见 LICENSE，来源见 PROVENANCE.md。业务规则见 SKILL.md。\n\n本地评分：`python scripts/score_audit.py assets/audit-input-example.json`；预算复算：`python scripts/check_budget.py assets/budget-check-example.json`；追溯检查：`python scripts/check_trace.py assets/trace-check-example.json`；单元测试：`python -m unittest discover -s tests -p "test_*.py"`。未在真实客户端完成导入及模型回归。\n',encoding='utf-8')
+        (skill/'README.md').write_text(f'# {NAME} v{version}\n\n本目录为 WorkBuddy 自动构建的技能。原始源码：https://github.com/wangsanxing3210/medinfo-solution-expert 。作者 Michael；MIT 许可见 LICENSE，来源见 PROVENANCE.md。业务规则见 SKILL.md。\n\n本地评分：`python scripts/score_audit.py assets/audit-input-example.json`；预算复算：`python scripts/check_budget.py assets/budget-check-example.json`；追溯检查：`python scripts/check_trace.py assets/trace-check-example.json`；证据元数据：`python scripts/check_evidence.py assets/evidence-check-example.json`；招标矩阵：`python scripts/check_bid.py assets/bid-check-example.json`；Excel预算工作簿在assets目录；单元测试：`python -m unittest discover -s tests -p "test_*.py"`。未在真实客户端完成导入及模型回归。\n',encoding='utf-8')
         for dirname in ('assets','references'):
             shutil.copytree(root/dirname,skill/dirname,ignore=shutil.ignore_patterns('__pycache__','*.pyc','.DS_Store'))
-        for dirname,names in {'scripts':('score_audit.py','check_budget.py','check_trace.py','validate_bundle.py'),'tests':('test_score.py','test_project_checks.py','scenario-regression.md')}.items():
+        for dirname,names in {'scripts':('score_audit.py','check_budget.py','check_trace.py','check_evidence.py','check_bid.py','validate_bundle.py'),'tests':('test_score.py','test_project_checks.py','test_evidence_bid.py','scenario-regression.md')}.items():
             (skill/dirname).mkdir()
             for name in names:
                 shutil.copy2(root/dirname/name,skill/dirname/name)
