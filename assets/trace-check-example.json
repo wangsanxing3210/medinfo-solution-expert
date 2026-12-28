@@ -1,0 +1,16 @@
+{
+  "scope":"虚构预算申报阶段的单项需求，不是完整项目",
+  "version":"synthetic-v1",
+  "stage":"budget",
+  "investment_applicable":true,
+  "items":[
+    {"id":"REQ-01","kind":"REQ","state":"active","required":true,"budget_required":true,"owner":"示例业务方","source":"合成需求第1条"},
+    {"id":"DES-01","kind":"DES","state":"active","owner":"示例设计方","source":"合成设计第1节"},
+    {"id":"WBS-01","kind":"WBS","state":"active","owner":"示例实施方","source":"合成工作包第1项"},
+    {"id":"ACC-01","kind":"ACC","state":"active","owner":"示例验收方","source":"合成测试计划第1项"},
+    {"id":"BUD-01","kind":"BUD","state":"active","owner":"示例预算方","source":"合成预算第1行"},
+    {"id":"PRICE-01","kind":"PRICE","state":"active","owner":"示例预算方","source":"合成价格证据（非真实报价）"},
+    {"id":"EVD-01","kind":"EVD","state":"active","evidence_state":"planned","owner":"示例验收方","source":"合成证据计划第1项"}
+  ],
+  "links":[["REQ-01","DES-01"],["REQ-01","WBS-01"],["REQ-01","ACC-01"],["REQ-01","BUD-01"],["BUD-01","WBS-01"],["BUD-01","ACC-01"],["BUD-01","PRICE-01"],["ACC-01","EVD-01"]]
+}

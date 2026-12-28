@@ -1,10 +1,10 @@
 # 医疗信息化解决方案专家 · medinfo-solution-expert
 
-[![Version](https://img.shields.io/badge/version-3.2.0-blue)](VERSION)
+[![Version](https://img.shields.io/badge/version-3.3.0-blue)](VERSION)
 [![License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 [![Source](https://img.shields.io/badge/source-GitHub-black)](https://github.com/wangsanxing3210/medinfo-solution-expert)
 
-面向中国医疗信息化售前、医院信息中心、卫健主管部门和咨询团队的 Agent Skill，提供需求调研、解决方案设计、方案评审与优化、技术投标、投资估算、实施与验收等能力。V3.2.0 基于 V3.1.0 增加预算编制、属地计价、模拟财评与全过程投资审计；保留通用源码和 WorkBuddy 双端构建。
+面向中国医疗信息化售前、医院信息中心、卫健主管部门和咨询团队的 Agent Skill，提供需求调研、解决方案设计、方案评审与优化、技术投标、投资估算、实施与验收等能力。V3.3.0 基于 V3.2.0 保留预算、属地计价、财评与投资审计，新增可研比选、采购合同、临床连续性、容量与运营、基线追溯、G9/G10及离线复算工具；保留通用源码和 WorkBuddy 双端构建。
 
 **项目维护者：** Michael（GitHub：[@wangsanxing3210](https://github.com/wangsanxing3210)）  
 **原始项目：** [wangsanxing3210/medinfo-solution-expert](https://github.com/wangsanxing3210/medinfo-solution-expert)  
@@ -23,6 +23,8 @@
 | 投资估算与实施 | 数量和单价、TCO、分期路径、工作包与验收矩阵 |
 | 预算编制与财评审计 | 省、市、县现行依据核验、分项量价费测算、财评答辩、审减桥接、合同与审计证据追溯、G8门禁 |
 | 政策与合规 | 官方原文核验、适用范围、数据安全与医疗 AI 风险 |
+| 全生命周期工程化 | 存量利旧与比选、采购合同、临床连续性、容量、运营退出及跨工件追溯 |
+| 离线校验 | 标准化预算复算、审减差额、需求与验收关系检查（仅输入校验） |
 | 汇报与交付 | Markdown、Word 或 PPT（后两者依赖宿主真实生成能力） |
 
 保留 V3.0 的 19 类场景、核心系统和专项知识库，覆盖智慧医院、电子病历、互联互通、医共体、区域卫生、医保、药学供应链、AI、中医、数据安全与信创。历史知识库为检索线索和设计参考，不代表已经核实的现行政策、产品能力或项目事实。
@@ -35,7 +37,7 @@
 git clone https://github.com/wangsanxing3210/medinfo-solution-expert.git
 ```
 
-将仓库目录 `medinfo-solution-expert/` 放入支持 `SKILL.md` 规范的宿主所配置的技能目录。不同宿主的安装位置、工具权限、触发机制和兼容性可能不同，以实际宿主文档为准。安装时确保目录根部的 `SKILL.md` 可被读取；不要把 WorkBuddy 专家 ZIP 当作通用技能目录。
+使用本地升级包时直接解压，不需要克隆远程仓库；远程仓库未必含本版本。将仓库目录 `medinfo-solution-expert/` 放入支持 `SKILL.md` 规范的宿主所配置的技能目录。不同宿主的安装位置、工具权限、触发机制和兼容性可能不同，以实际宿主文档为准。安装时确保目录根部的 `SKILL.md` 可被读取；不要把 WorkBuddy 专家 ZIP 当作通用技能目录。
 
 在对话中直接提出任务，例如：
 
@@ -53,7 +55,7 @@ git clone https://github.com/wangsanxing3210/medinfo-solution-expert.git
 python scripts/build_workbuddy.py
 ```
 
-生成 `dist/medinfo-solution-expert-v3.2.0-workbuddy-expert.zip`。该 ZIP 使用独立专家结构（`.codebuddy-plugin/`、`agents/`、`avatars/`、`skills/`），并按 WorkBuddy 配置补充中英文展示字段。请按 [WorkBuddy 开放平台文档](https://open.workbuddy.cn/docs/expert) 的当前要求导入或提交。原作者邮箱未提供，若平台要求请由维护者补充，不得编造。**未在真实客户端导入测试，未取得市场审核通过证明。**
+生成 `dist/medinfo-solution-expert-v3.3.0-workbuddy-expert.zip`。该 ZIP 使用独立专家结构（`.codebuddy-plugin/`、`agents/`、`avatars/`、`skills/`），并按 WorkBuddy 配置补充中英文展示字段。请按 [WorkBuddy 开放平台文档](https://open.workbuddy.cn/docs/expert) 的当前要求导入或提交。原作者邮箱未提供，若平台要求请由维护者补充，不得编造。**未在真实客户端导入测试，未取得市场审核通过证明。**
 
 ## 仓库结构
 
@@ -83,10 +85,12 @@ medinfo-solution-expert/
 python scripts/validate_source.py
 python -m unittest discover -s tests -p 'test_*.py'
 python scripts/score_audit.py assets/audit-input-example.json
+python scripts/check_budget.py assets/budget-check-example.json
+python scripts/check_trace.py assets/trace-check-example.json
 python scripts/build_workbuddy.py
 ```
 
-自动校验仅检查文件结构、版本、资源引用、已知错配编号回归与评分逻辑，不证明政策合规、模型实际效果或市场准入。25 个业务场景的人工回归检查见 [tests/scenario-regression.md](tests/scenario-regression.md)。发布操作及 Git 命令见 [docs/RELEASING.md](docs/RELEASING.md)。
+自动校验仅检查文件结构、版本、资源引用、已知错配编号回归、评分、预算算术、追溯关系及分发一致性，不证明政策合规、模型实际效果或市场准入。37 个业务场景的人工回归检查见 [tests/scenario-regression.md](tests/scenario-regression.md)。发布操作及 Git 命令见 [docs/RELEASING.md](docs/RELEASING.md)。
 
 ## 使用边界
 

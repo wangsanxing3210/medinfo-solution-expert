@@ -1,7 +1,7 @@
 {
   "name": "medinfo-solution-expert",
-  "version": "3.2.0",
-  "description": "Evidence-driven Chinese medical informatics consultant for planning, architecture, bidding, budget compilation, local pricing, fiscal review, investment audit and acceptance.",
+  "version": "3.3.0",
+  "description": "Evidence-driven Chinese medical informatics consultant for lifecycle planning, procurement, clinical continuity, budget, fiscal review, audit and acceptance.",
   "author": {
     "name": "Michael"
   },
@@ -19,7 +19,10 @@
     "bidding",
     "budget-compilation",
     "fiscal-review",
-    "investment-audit"
+    "investment-audit",
+    "clinical-continuity",
+    "traceability",
+    "procurement"
   ],
   "agents": [
     "./agents/medinfo-solution-expert.md"
@@ -39,8 +42,8 @@
     "zh": "医疗信息化解决方案顾问"
   },
   "displayDescription": {
-    "zh": "面向医疗信息化售前及医院，提供需求调研、方案设计、政策核验、预算编制、财评审计、投标与验收。",
-    "en": "Medical IT planning, policy verification, budget compilation, local pricing, fiscal review, investment audit, bidding and acceptance."
+    "zh": "面向医疗信息化售前及医院，提供顶层规划、预算财评审计、采购合同、临床安全、实施运营与验收。",
+    "en": "Medical IT lifecycle planning, procurement, budget, fiscal review, audit, clinical continuity and acceptance."
   },
   "avatar": "avatars/expert.png",
   "categoryId": "12-IndustryConsultant",

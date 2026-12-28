@@ -6,7 +6,7 @@
 
 ```bash
 git status
-git switch -c release/v3.2.0
+git switch -c release/v3.3.0
 # 将源码包内容合并到当前仓库根目录后：
 python scripts/validate_source.py
 python -m unittest discover -s tests -p 'test_*.py'
@@ -14,8 +14,8 @@ python scripts/build_workbuddy.py
 git add -A
 git diff --cached --stat
 git diff --cached
-git commit -m "release: v3.2.0 budget compilation fiscal review and investment audit"
-git push -u origin release/v3.2.0
+git commit -m "release: v3.3.0 lifecycle engineering and deterministic checks"
+git push -u origin release/v3.3.0
 ```
 
 在 GitHub 上创建 Pull Request，检查差异并合并至默认分支。若本地已有同名分支/标签，请先核对，不要强制覆盖。合并后从包含本次发布的提交创建标签：
@@ -24,11 +24,11 @@ git push -u origin release/v3.2.0
 git switch main
 git pull --ff-only origin main
 python scripts/validate_source.py
-git tag -a v3.2.0 -m "Release v3.2.0"
-git push origin v3.2.0
+git tag -a v3.3.0 -m "Release v3.3.0"
+git push origin v3.3.0
 ```
 
-在 GitHub Releases 选择 `v3.2.0` 标签，标题为 `v3.2.0 — 预算编制、财评与投资审计`，正文参考 [RELEASE-v3.2.0.md](RELEASE-v3.2.0.md)。上传 `dist/medinfo-solution-expert-v3.2.0-workbuddy-expert.zip` 及对应 SHA-256 文件作为 Release Assets。GitHub 自动生成源码 ZIP/TAR，不需把构建产物提交进仓库。
+在 GitHub Releases 选择 `v3.3.0` 标签，标题为 `v3.3.0 — 全生命周期工程化与可执行校验`，正文参考 [RELEASE-v3.3.0.md](RELEASE-v3.3.0.md)。上传 `dist/medinfo-solution-expert-v3.3.0-workbuddy-expert.zip` 及对应 SHA-256 文件作为 Release Assets。GitHub 自动生成源码 ZIP/TAR，不需把构建产物提交进仓库。
 
 ## 2. 下次版本升级
 

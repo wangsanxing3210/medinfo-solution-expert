@@ -1,0 +1,14 @@
+{
+  "version": "synthetic-v2",
+  "scope": "虚构算术测试，不是报价、市场价格或适用费率",
+  "currency": "CNY",
+  "amount_unit": "yuan",
+  "tax_basis": "inclusive",
+  "declared_total": "1400.00",
+  "rows": [
+    {"id":"BUD-01","cost_scope_key":"license-a","year":"建设年度1","category":"软件","package":"PKG-01","description":"虚构许可","unit":"个","calculation_basis":"合成测试：10×100×1","method":"quantity","quantity":"10","unit_price":"100","periods":"1","declared_amount":"1000.00","evidence":["合成测试底稿1（非真实价格）"]},
+    {"id":"BUD-02","cost_scope_key":"service-b","year":"建设年度1","category":"服务","package":"PKG-01","description":"独立虚构服务","unit":"项","calculation_basis":"合成测试：2×200×1；不含在许可内","method":"quantity","quantity":"2","unit_price":"200","periods":"1","declared_amount":"400.00","evidence":["合成测试底稿2（非真实价格）"]}
+  ],
+  "previous":{"version":"synthetic-v1","currency":"CNY","amount_unit":"yuan","tax_basis":"inclusive","rows":[{"id":"BUD-01","amount":"1100.00"},{"id":"BUD-02","amount":"400.00"}]},
+  "change_reasons":{"BUD-01":"虚构算术示例：单价调整100元合计，数量范围不变；真实项目需附确认依据"}
+}

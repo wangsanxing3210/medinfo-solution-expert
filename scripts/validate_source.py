@@ -21,7 +21,8 @@ def validate(root=ROOT):
         for name in ('README.md', 'CHANGELOG.md', 'LICENSE', 'PROVENANCE.md',
                      'agents/openai.yaml', 'docs/RELEASING.md', '.github/workflows/ci.yml',
                      'scripts/score_audit.py', 'scripts/build_workbuddy.py', 'scripts/validate_bundle.py',
-                     'tests/test_score.py', 'tests/scenario-regression.md'):
+                     'tests/test_score.py', 'tests/scenario-regression.md', 'tests/test_project_checks.py',
+                     'scripts/check_budget.py', 'scripts/check_trace.py', 'assets/budget-check-example.json', 'assets/trace-check-example.json'):
             check((root/name).is_file(), 'Missing source file: '+name)
         skill = (root/'SKILL.md').read_text(encoding='utf-8')
         match = re.match(r'\A---\n(.*?)\n---\n', skill, re.S)
